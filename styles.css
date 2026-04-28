@@ -1547,3 +1547,520 @@ section.sec {
 .muted { color: var(--fg-mute); }
 .mono { font-family: var(--font-mono); }
 .serif { font-family: var(--font-serif); }
+
+/* ===========================================================
+   RESPONSIVE — refined fluid system (PC / Tablet / Phone)
+   =========================================================== */
+
+/* ---- Fluid spacing tokens ---- */
+:root {
+  --pad-x: clamp(16px, 4vw, 32px);
+  --section-pad-y: clamp(48px, 9vw, 80px);
+  --topbar-h: 56px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 12px);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 900px) {
+  :root { --topbar-h: 100px; } /* nav wraps to its own row */
+}
+
+body { text-rendering: optimizeLegibility; }
+
+/* Apply fluid horizontal padding to the main wrappers */
+.topbar { padding-left: var(--pad-x); padding-right: var(--pad-x); }
+.hero,
+section.sec,
+.footer {
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+/* Fluid vertical padding for sections (preserves --density) */
+section.sec {
+  padding-top: calc(var(--section-pad-y) * var(--density));
+  padding-bottom: calc(var(--section-pad-y) * var(--density));
+}
+
+/* Safe-area-inset support for notched phones */
+@supports (padding: env(safe-area-inset-left)) {
+  .topbar,
+  .hero,
+  section.sec,
+  .footer {
+    padding-left: max(var(--pad-x), env(safe-area-inset-left));
+    padding-right: max(var(--pad-x), env(safe-area-inset-right));
+  }
+}
+
+/* Better headline wrapping */
+.sec-title,
+.hero-name,
+.hero-tagline,
+.contact-headline,
+.proj-name,
+.exp-body h3,
+.modal-name,
+.now-card-title { text-wrap: balance; }
+
+/* Cleaner accessible focus rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.tech-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+/* ===========================================================
+   TOPBAR — graceful 3-tier responsive
+   =========================================================== */
+
+/* Small desktop / large tablet — drop the meta strip */
+@media (max-width: 1100px) {
+  .topbar-meta { display: none; }
+  .topbar nav { gap: 2px; }
+  .topbar nav a { padding: 6px 8px; font-size: 10.5px; }
+}
+
+/* Tablet & below — wrap nav onto its own scrollable row */
+@media (max-width: 900px) {
+  .topbar {
+    padding-top: 10px;
+    padding-bottom: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+    row-gap: 0;
+  }
+  .topbar-left { flex: 1; min-width: 0; }
+  .topbar-right { gap: 6px; flex-shrink: 0; }
+  .topbar nav {
+    order: 99;
+    width: calc(100% + var(--pad-x) * 2);
+    margin: 4px calc(var(--pad-x) * -1) 0;
+    padding: 8px var(--pad-x) 10px;
+    border-top: 1px dashed var(--rule);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    /* Subtle gradient mask edges hint at scrollability */
+    mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a { flex-shrink: 0; white-space: nowrap; }
+}
+
+/* Phone — compact topbar */
+@media (max-width: 480px) {
+  .topbar { font-size: 11px; padding-top: 8px; }
+  .topbar-mark { gap: 8px; }
+  .topbar-mark .dot {
+    width: 6px; height: 6px;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 25%, transparent);
+  }
+  .topbar-mark span:not(.dot) { font-size: 11px; letter-spacing: 0.08em; }
+  .topbar-btn { padding: 6px 8px; font-size: 10px; gap: 4px; }
+}
+
+/* Very small phones — hide brand text, keep dot only */
+@media (max-width: 340px) {
+  .topbar-mark span:not(.dot) { display: none; }
+}
+
+/* ===========================================================
+   SECTION HEADS — stack on phone
+   =========================================================== */
+@media (max-width: 700px) {
+  .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+  }
+  .sec-subtitle {
+    text-align: left;
+    max-width: 100%;
+    font-size: 11.5px;
+  }
+}
+
+/* ===========================================================
+   HERO — refined for every width
+   =========================================================== */
+@media (max-width: 900px) {
+  .hero { padding-top: clamp(28px, 6vw, 60px); padding-bottom: clamp(48px, 8vw, 80px); }
+  .hero-grid { gap: 32px; }
+  .portrait-card { min-height: 320px; }
+}
+
+@media (max-width: 700px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stat { padding: 12px 14px; }
+  .hero-stat:nth-child(2n) { border-right: none; }
+  .hero-stat:nth-child(1),
+  .hero-stat:nth-child(2) { border-bottom: 1px solid var(--rule); }
+  .hero-stat .v { font-size: 24px; }
+  .hero-stat .l { font-size: 9.5px; }
+
+  .hero-grid { gap: 28px; }
+  .portrait-card { min-height: 260px; }
+  .portrait-placeholder .monogram { font-size: 64px; }
+  .portrait-meta { font-size: 10px; padding: 12px 14px; gap: 4px; }
+
+  .hero-actions .btn { padding: 10px 14px; font-size: 11px; }
+}
+
+@media (max-width: 480px) {
+  .hero-eyebrow { font-size: 10px; padding: 5px 10px; gap: 8px; }
+  .hero-name {
+    font-size: clamp(44px, 14vw, 80px);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+  .hero-role { font-size: 12px; gap: 10px; }
+  .hero-tagline { font-size: clamp(15px, 4.4vw, 19px); }
+  .hero-typing { font-size: 12px; }
+
+  .hero-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-actions .btn {
+    flex: 1 1 calc(50% - 4px);
+    justify-content: center;
+    min-width: 0;
+  }
+  .hero-actions .btn:first-child { flex-basis: 100%; }
+}
+
+/* ===========================================================
+   ABOUT
+   =========================================================== */
+@media (max-width: 900px) {
+  .about-grid { gap: 32px; }
+}
+@media (max-width: 700px) {
+  .about-text { font-size: clamp(17px, 4.4vw, 22px); }
+  .about-card { padding: 16px; }
+  .about-card .body { font-size: 16px; }
+  .about-meta-row { font-size: 10.5px; padding: 7px 0; }
+}
+
+/* ===========================================================
+   EXPERIENCE
+   =========================================================== */
+@media (max-width: 800px) {
+  .exp-card { padding: 24px 0; gap: 14px; }
+  .exp-period {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+  }
+  .exp-body h3 { font-size: clamp(20px, 5.2vw, 26px); }
+  .exp-body .summary { font-size: 15px; line-height: 1.45; }
+  .exp-body li { font-size: 13.5px; }
+  .exp-stack { gap: 5px; }
+}
+
+/* ===========================================================
+   PROJECTS
+   =========================================================== */
+
+/* Tablet — 2 across (featured spans full row) */
+@media (max-width: 1100px) and (min-width: 701px) {
+  .proj-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .proj-card.featured { grid-column: span 4; min-height: 280px; }
+  .proj-card:not(.featured) { grid-column: span 2; min-height: 220px; }
+}
+
+/* Phone — single column */
+@media (max-width: 700px) {
+  .proj-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .proj-card {
+    grid-column: span 1 !important;
+    min-height: 180px;
+    padding: 20px;
+  }
+  .proj-card.featured {
+    min-height: 220px;
+  }
+  .proj-card.featured .proj-name { font-size: clamp(28px, 8vw, 40px); }
+  .proj-name { font-size: clamp(22px, 6vw, 30px); }
+  .proj-card.featured .proj-extra { grid-template-columns: 1fr; gap: 6px; }
+  .proj-cta { bottom: 18px; right: 18px; font-size: 9.5px; }
+
+  /* Filters: horizontally scrollable strip with edge fade */
+  .proj-filters {
+    gap: 6px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 14px;
+    margin-left: calc(var(--pad-x) * -1);
+    margin-right: calc(var(--pad-x) * -1);
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+    mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  }
+  .proj-filters::-webkit-scrollbar { display: none; }
+  .proj-filters .filter-label { margin-right: 4px; flex-shrink: 0; align-self: center; }
+  .proj-filters .tech-chip { flex-shrink: 0; }
+}
+
+/* ===========================================================
+   SKILLS
+   =========================================================== */
+@media (max-width: 800px) {
+  .skills-grid { gap: 16px; }
+}
+@media (max-width: 700px) {
+  .skills-cat { padding: 18px; }
+  .skill-row {
+    grid-template-columns: 110px 1fr 38px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .skill-row .name { font-size: 11.5px; }
+  .skill-row .level { font-size: 9.5px; }
+  .skills-cat h4 { font-size: 10px; margin-bottom: 14px; }
+}
+@media (max-width: 380px) {
+  .skill-row {
+    grid-template-columns: 88px 1fr 30px;
+    gap: 8px;
+  }
+  .skill-row .name { font-size: 10.5px; }
+}
+
+/* ===========================================================
+   EDUCATION
+   =========================================================== */
+@media (max-width: 700px) {
+  .edu-row { padding: 18px 0; gap: 6px; }
+  .edu-school { text-align: left; font-size: 11px; }
+  .edu-period { font-size: 12px; }
+}
+
+/* ===========================================================
+   CERTIFICATIONS
+   =========================================================== */
+@media (max-width: 1100px) and (min-width: 701px) {
+  .certs-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+}
+@media (max-width: 700px) {
+  .certs-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cert-card { padding: 16px; gap: 6px; }
+  .cert-card .name { font-size: 16px; }
+}
+
+/* ===========================================================
+   LANGUAGES
+   =========================================================== */
+@media (max-width: 700px) {
+  .lang-card { padding: 18px; gap: 12px; }
+  .lang-name { font-size: 24px; }
+  .lang-bar { height: 14px; }
+}
+
+/* ===========================================================
+   NOW
+   =========================================================== */
+/* Wide tablet — 3 columns */
+@media (max-width: 1200px) and (min-width: 1001px) {
+  .now-cards { grid-template-columns: repeat(3, 1fr); }
+}
+/* Phone — banner stacks */
+@media (max-width: 700px) {
+  .now-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+  .now-banner-date { font-size: 22px; }
+  .now-banner-right { gap: 6px; }
+  .now-meta-pill { padding: 5px 10px; font-size: 10px; }
+  .now-card-v2 { padding: 18px 18px 20px; min-height: auto; }
+  .now-card-title { font-size: 17px; }
+  .now-card-detail { font-size: 13px; }
+}
+
+/* ===========================================================
+   TESTIMONIALS
+   =========================================================== */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .testim-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .testim-card { padding: 22px; gap: 14px; }
+  .testim-card blockquote { font-size: 15.5px; }
+}
+
+/* ===========================================================
+   CONTACT
+   =========================================================== */
+@media (max-width: 800px) {
+  .contact-grid { gap: 24px; }
+  .contact-headline {
+    font-size: clamp(36px, 9vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  .contact-headline br { display: none; }
+}
+
+@media (max-width: 600px) {
+  .contact-form { padding: 22px 18px; gap: 14px; }
+  .contact-form::after { display: none; }
+  .contact-form::before { width: 3px; }
+  .cf-grid { gap: 12px; }
+  .cf-actions { gap: 10px; }
+  .cf-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .contact-side { padding: 18px; }
+  .contact-side .row { font-size: 11px; }
+  .contact-actions { gap: 8px; }
+  .contact-actions .btn {
+    font-size: 11px;
+    padding: 9px 12px;
+    flex: 1 1 calc(50% - 4px);
+    justify-content: center;
+    min-width: 0;
+  }
+}
+
+/* ===========================================================
+   MODAL — mobile-friendly
+   =========================================================== */
+@media (max-width: 700px) {
+  .modal-overlay { padding: 12px; }
+  .modal {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 10px;
+  }
+  .modal-head {
+    padding: 18px 20px 14px;
+    gap: 12px;
+  }
+  .modal-body { padding: 16px 20px 28px; }
+  .modal-name { font-size: clamp(22px, 6vw, 32px); }
+  .modal-tagline { font-size: 14px; }
+  .modal-section { margin-bottom: 22px; }
+  .modal-section h4 { font-size: 9.5px; }
+  .modal-section p { font-size: 15px; line-height: 1.5; }
+  .modal-section li { font-size: 13.5px; }
+  .modal-close { width: 32px; height: 32px; font-size: 14px; }
+}
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */
+@media (max-width: 600px) {
+  .footer { font-size: 10.5px; padding: 32px var(--pad-x); line-height: 1.7; }
+}
+
+/* ===========================================================
+   TERMINAL OVERLAY — phone safety
+   =========================================================== */
+@media (max-width: 600px) {
+  .terminal-overlay { padding: 12px; }
+  .terminal { font-size: 12px; }
+  .terminal-body { height: 60vh; height: 60dvh; padding: 12px; }
+}
+
+/* ===========================================================
+   TWEAKS PANEL — keep editor controls usable on small viewports
+   =========================================================== */
+@media (max-width: 480px) {
+  .twk-panel {
+    width: calc(100vw - 16px) !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    max-height: 60vh !important;
+  }
+}
+
+/* ===========================================================
+   TOUCH / POINTER POLISH
+   =========================================================== */
+
+/* Disable hover-only transforms on touch devices (sticky-tap fix) */
+@media (hover: none) {
+  .cursor-dot,
+  .cursor-ring { display: none !important; }
+
+  .proj-card:hover { transform: none; border-color: var(--rule); }
+  .cert-card:hover { transform: none; border-color: var(--rule); }
+  .now-card-v2:hover { transform: none; border-color: var(--rule); }
+  .btn:hover { transform: none; }
+  .modal-close:hover { transform: none; }
+  .proj-card:hover::before { opacity: 0; }
+  .now-card-v2:hover::before { transform: scaleX(0); }
+
+  /* Active state instead of hover for the chip mouse-glow */
+  .proj-card:active::before { opacity: 1; }
+}
+
+/* Larger tap targets on coarse pointers */
+@media (pointer: coarse) {
+  .topbar-btn { min-height: 34px; }
+  .btn { min-height: 40px; }
+  .tech-chip { padding-top: 6px; padding-bottom: 6px; }
+  .topbar nav a { min-height: 32px; display: inline-flex; align-items: center; }
+  .modal-close { width: 40px; height: 40px; }
+  .contact-side .val.copyable { padding: 4px 6px; margin: -4px -6px; border-radius: 3px; }
+}
+
+/* ===========================================================
+   REDUCED MOTION
+   =========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+  .hero-typing .caret { animation: none; }
+  .topbar-mark .dot { animation: none; }
+  .now-banner-pulse { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  .now-card-v2 { opacity: 1; transform: none; animation: none; }
+}
+
+/* ===========================================================
+   PRINT — clean résumé output
+   =========================================================== */
+@media print {
+  .topbar, .footer, .bg-grid, .cursor-dot, .cursor-ring,
+  .twk-panel, .terminal-overlay, .modal-overlay { display: none !important; }
+  body { background: #fff; color: #000; }
+  section.sec, .hero { padding: 24px 0; max-width: none; border-bottom: 1px solid #ccc; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: #000; text-decoration: underline; }
+}
